@@ -1,0 +1,12 @@
+{
+  "version": 4,
+  "max_required_sources": 5,
+  "max_optional_references": 5,
+  "max_input_window_ratio": 0.30,
+  "max_card_budget_ratio": 0.60,
+  "max_source_file_bytes": 1048576,
+  "max_excerpt_tokens_per_source": 6000,
+  "default_context_window_tokens": 65536,
+  "snapshot_events": ["plan_revised", "ruc_transition", "cc_task_completed", "pre_compact"],
+  "rules": ["所有材料必须精确到 Markdown 标题或行范围，并生成实际摘录", "请求上下文时替换旧卡而不追加", "超预算、二进制材料或材料漂移时拒绝派发"]
+}

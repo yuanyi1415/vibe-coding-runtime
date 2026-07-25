@@ -1,0 +1,572 @@
+{
+  "version": 5,
+  "plugin_name": "vibe-coding-runtime",
+  "profiles": {
+    "lead": {
+      "cc_agent_type": "vibe-coding-runtime:lead",
+      "ruc_types": [
+        "coordination"
+      ],
+      "playbook": "playbooks/lead.md",
+      "skills": [],
+      "conditional_skills": {},
+      "skill_policy": {
+        "required": [],
+        "conditional": [],
+        "prohibited": [
+          "product",
+          "architecture",
+          "implementation",
+          "testing",
+          "review",
+          "technical-writing"
+        ],
+        "note": "Lead 只读取 Vibe 运行入口和 Playbook；二者不属于专业 Skill Contract。"
+      },
+      "required_runtime_materials": [
+        {
+          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/skills/vibe-coding/SKILL.md",
+          "purpose": "runtime 启动与运行协议"
+        },
+        {
+          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md",
+          "purpose": "冻结的 V4 冲突裁决与阶段契约"
+        },
+        {
+          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/playbooks/lead.md",
+          "purpose": "Lead 调度次序与异常路由"
+        }
+      ],
+      "capabilities": [
+        "runtime_state",
+        "agent_teams",
+        "context_routing",
+        "delivery_gates"
+      ]
+    },
+    "ruc-planner": {
+      "cc_agent_type": "vibe-coding-runtime:ruc-planner",
+      "ruc_types": [
+        "ruc_planning"
+      ],
+      "playbook": "playbooks/ruc-planner.md",
+      "skills": [
+        "ruc-decomposition",
+        "planning-and-task-breakdown",
+        "context-engineering"
+      ],
+      "conditional_skills": {},
+      "skill_paths": {
+        "ruc-decomposition": "/Users/yuanyi/.claude/skills/ruc-decomposition/SKILL.md",
+        "context-engineering": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-context-engineering/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "ruc-decomposition",
+            "path": "/Users/yuanyi/.claude/skills/ruc-decomposition/SKILL.md",
+            "purpose": "V4 RUC 逻辑切片、交付物依赖、写入边界和可实例化 ruc-list.md"
+          },
+          {
+            "name": "planning-and-task-breakdown",
+            "path": "/Users/yuanyi/.claude/skills/planning-and-task-breakdown/SKILL.md",
+            "purpose": "RUC 依赖、粒度、验收和检查点"
+          },
+          {
+            "name": "context-engineering",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-context-engineering/SKILL.md",
+            "purpose": "最小上下文与冲突显性化"
+          }
+        ],
+        "conditional": [],
+        "prohibited": [
+          "writing-plans"
+        ],
+        "note": "V4 RUC 路径、模板与状态机优先于通用 Skill 的默认输出约定。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_validation",
+        "execution_plan_governance"
+      ]
+    },
+    "product-manager": {
+      "cc_agent_type": "vibe-coding-runtime:product-manager",
+      "ruc_types": [
+        "product_design",
+        "scope_review"
+      ],
+      "playbook": "playbooks/product-manager.md",
+      "skills": [
+        "product-pm-skills"
+      ],
+      "conditional_skills": {},
+      "skill_paths": {
+        "product-pm-skills": "/Users/yuanyi/.claude/skills/product-pm-skills/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "product-pm-skills",
+            "path": "/Users/yuanyi/.claude/skills/product-pm-skills/SKILL.md",
+            "purpose": "产品设计、范围、验收与包内任务路由"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "requirements_unclear",
+            "name": "discovery-interview-prep",
+            "path": "/Users/yuanyi/.claude/skills/product-pm-skills/discovery-interview-prep/Skill.md",
+            "purpose": "由已确认的产品技能包内部路由使用；不单独加入 Runtime Skill Contract。"
+          }
+        ],
+        "prohibited": [
+          "product-pm-skills/architecture-design/technical-architecture",
+          "brainstorming"
+        ],
+        "note": "产品经理只能使用 product-pm-skills 包及其内部子 Skill；V4 已有基准包时不改写总体产品应用架构。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_validation",
+        "local_git"
+      ]
+    },
+    "architect": {
+      "cc_agent_type": "vibe-coding-runtime:architect",
+      "ruc_types": [
+        "architecture_design",
+        "tech_review"
+      ],
+      "playbook": "playbooks/architect.md",
+      "skills": [
+        "technical-architecture"
+      ],
+      "conditional_skills": {
+        "public_interface_change": "api-and-interface-design",
+        "significant_technical_decision": "documentation-and-adrs"
+      },
+      "skill_paths": {
+        "technical-architecture": "/Users/yuanyi/.claude/skills/product-pm-skills/architecture-design/technical-architecture/Skill.md",
+        "api-and-interface-design": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+        "documentation-and-adrs": "/Users/yuanyi/.claude/skills/documentation-and-adrs/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "technical-architecture",
+            "path": "/Users/yuanyi/.claude/skills/product-pm-skills/architecture-design/technical-architecture/Skill.md",
+            "purpose": "技术架构、模块、数据、部署与技术约束"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "public_interface_change",
+            "name": "api-and-interface-design",
+            "path": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+            "purpose": "接口和模块边界"
+          },
+          {
+            "condition": "significant_technical_decision",
+            "name": "documentation-and-adrs",
+            "path": "/Users/yuanyi/.claude/skills/documentation-and-adrs/SKILL.md",
+            "purpose": "不可逆技术决策的 ADR"
+          }
+        ],
+        "prohibited": [
+          "product-pm-skills/architecture-design/application-architecture"
+        ],
+        "note": "产品应用架构归产品经理；技术架构归 Architect。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_validation",
+        "local_git"
+      ]
+    },
+    "backend": {
+      "cc_agent_type": "vibe-coding-runtime:backend",
+      "ruc_types": [
+        "backend_implementation"
+      ],
+      "playbook": "playbooks/backend.md",
+      "skills": [
+        "backend-engineer",
+        "api-and-interface-design",
+        "incremental-implementation",
+        "test-driven-development"
+      ],
+      "conditional_skills": {
+        "security_sensitive": "security-and-hardening",
+        "framework_pattern_uncertain": "source-driven-development",
+        "unexpected_failure": "debugging-and-error-recovery"
+      },
+      "skill_paths": {
+        "backend-engineer": "/Users/yuanyi/.claude/skills/backend-engineer/SKILL.md",
+        "api-and-interface-design": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+        "incremental-implementation": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-incremental-implementation/SKILL.md",
+        "test-driven-development": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+        "security-and-hardening": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md",
+        "source-driven-development": "/Users/yuanyi/.claude/skills/source-driven-development/SKILL.md",
+        "debugging-and-error-recovery": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "backend-engineer",
+            "path": "/Users/yuanyi/.claude/skills/backend-engineer/SKILL.md",
+            "purpose": "后端服务、数据访问和运行约束"
+          },
+          {
+            "name": "api-and-interface-design",
+            "path": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+            "purpose": "接口和模块契约"
+          },
+          {
+            "name": "incremental-implementation",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-incremental-implementation/SKILL.md",
+            "purpose": "小步实现与验证"
+          },
+          {
+            "name": "test-driven-development",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+            "purpose": "可证明的行为变更"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "security_sensitive",
+            "name": "security-and-hardening",
+            "path": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md",
+            "purpose": "认证、敏感数据、外部输入或信任边界"
+          },
+          {
+            "condition": "framework_pattern_uncertain",
+            "name": "source-driven-development",
+            "path": "/Users/yuanyi/.claude/skills/source-driven-development/SKILL.md",
+            "purpose": "版本相关实现模式"
+          },
+          {
+            "condition": "unexpected_failure",
+            "name": "debugging-and-error-recovery",
+            "path": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md",
+            "purpose": "保全证据、定位根因和防复发"
+          }
+        ],
+        "prohibited": [
+          "unreserved-subagent-creation",
+          "scope-expansion",
+          "state-file-modification"
+        ],
+        "note": "仅可为已批准 Plan 的局部 Task 创建 Runtime 预留的临时 SubAgent；RUC 过大仍退回 RUC Planner 重切。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_build_test",
+        "local_git"
+      ]
+    },
+    "frontend": {
+      "cc_agent_type": "vibe-coding-runtime:frontend",
+      "ruc_types": [
+        "frontend_implementation"
+      ],
+      "playbook": "playbooks/frontend.md",
+      "skills": [
+        "frontend-ui-engineering",
+        "incremental-implementation",
+        "test-driven-development"
+      ],
+      "conditional_skills": {
+        "public_interface_change": "api-and-interface-design",
+        "browser_or_ui": "browser-testing-with-devtools",
+        "security_sensitive": "security-and-hardening",
+        "unexpected_failure": "debugging-and-error-recovery"
+      },
+      "skill_paths": {
+        "frontend-ui-engineering": "/Users/yuanyi/.claude/skills/frontend-ui-engineering/SKILL.md",
+        "incremental-implementation": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-incremental-implementation/SKILL.md",
+        "test-driven-development": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+        "api-and-interface-design": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+        "browser-testing-with-devtools": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md",
+        "security-and-hardening": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md",
+        "debugging-and-error-recovery": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "frontend-ui-engineering",
+            "path": "/Users/yuanyi/.claude/skills/frontend-ui-engineering/SKILL.md",
+            "purpose": "组件、交互、可访问性和响应式实现"
+          },
+          {
+            "name": "incremental-implementation",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-incremental-implementation/SKILL.md",
+            "purpose": "小步实现与验证"
+          },
+          {
+            "name": "test-driven-development",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+            "purpose": "可证明的行为变更"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "public_interface_change",
+            "name": "api-and-interface-design",
+            "path": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+            "purpose": "前后端接口契约"
+          },
+          {
+            "condition": "browser_or_ui",
+            "name": "browser-testing-with-devtools",
+            "path": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md",
+            "purpose": "真实浏览器、控制台、网络和无障碍证据"
+          },
+          {
+            "condition": "security_sensitive",
+            "name": "security-and-hardening",
+            "path": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md",
+            "purpose": "认证、敏感输入和信任边界"
+          },
+          {
+            "condition": "unexpected_failure",
+            "name": "debugging-and-error-recovery",
+            "path": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md",
+            "purpose": "错误根因与防复发"
+          }
+        ],
+        "prohibited": [
+          "unreserved-subagent-creation",
+          "scope-expansion",
+          "state-file-modification"
+        ],
+        "note": "浏览器 Skill 只有隔离验证能力可用时才可声明浏览器证据。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_build_test",
+        "local_git"
+      ]
+    },
+    "tester": {
+      "cc_agent_type": "vibe-coding-runtime:tester",
+      "ruc_types": [
+        "test_design",
+        "test_execution"
+      ],
+      "playbook": "playbooks/tester.md",
+      "skills": [
+        "test-engineer"
+      ],
+      "conditional_skills": {
+        "test_automation_change": "test-driven-development",
+        "browser_or_ui": "browser-testing-with-devtools",
+        "defect_reproduction_or_inconsistent_result": "debugging-and-error-recovery"
+      },
+      "skill_paths": {
+        "test-engineer": "/Users/yuanyi/.claude/skills/test-engineer/SKILL.md",
+        "test-driven-development": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+        "browser-testing-with-devtools": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md",
+        "debugging-and-error-recovery": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "test-engineer",
+            "path": "/Users/yuanyi/.claude/skills/test-engineer/SKILL.md",
+            "purpose": "测试设计、行为验证、缺陷证据与放行结论"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "test_automation_change",
+            "name": "test-driven-development",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-tdd/SKILL.md",
+            "purpose": "新增或修订测试自动化时的可证明测试"
+          },
+          {
+            "condition": "browser_or_ui",
+            "name": "browser-testing-with-devtools",
+            "path": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md",
+            "purpose": "真实浏览器、控制台、网络与无障碍验证"
+          },
+          {
+            "condition": "defect_reproduction_or_inconsistent_result",
+            "name": "debugging-and-error-recovery",
+            "path": "/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md",
+            "purpose": "保全证据并定位不可重复或不一致结果"
+          }
+        ],
+        "prohibited": [
+          "business-code-modification",
+          "replacement-formal-agent-creation"
+        ],
+        "note": "Tester 可在测试 RUC 的 write_scope 内维护测试工件，不修改业务实现，也不创建替代 Formal Agent。"
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_build_test",
+        "local_git"
+      ]
+    },
+    "code-reviewer": {
+      "cc_agent_type": "vibe-coding-runtime:code-reviewer",
+      "ruc_types": [
+        "code_review"
+      ],
+      "playbook": "playbooks/code-reviewer.md",
+      "skills": [
+        "code-review-and-quality"
+      ],
+      "skill_paths": {
+        "code-review-and-quality": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-code-review/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "code-review-and-quality",
+            "path": "/Users/yuanyi/.claude/plugins/cache/yuanyi-local/vibe-coding-runtime/4.3.0/skills/vibe-coding-code-review/SKILL.md",
+            "purpose": "正确性、可维护性、测试与 Scope 审查"
+          }
+        ],
+        "conditional": [],
+        "prohibited": [
+          "business-code-modification",
+          "approval-on-missing-evidence"
+        ]
+      },
+      "capabilities": [
+        "read_project",
+        "write_review_report",
+        "bash_validation"
+      ]
+    },
+    "backend-architect-reviewer": {
+      "cc_agent_type": "vibe-coding-runtime:backend-architect-reviewer",
+      "ruc_types": [
+        "backend_architecture_review"
+      ],
+      "playbook": "playbooks/backend-architect-reviewer.md",
+      "skills": [
+        "api-and-interface-design"
+      ],
+      "conditional_skills": {
+        "security_sensitive": "security-and-hardening"
+      },
+      "skill_paths": {
+        "api-and-interface-design": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+        "security-and-hardening": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "api-and-interface-design",
+            "path": "/Users/yuanyi/.claude/skills/api-and-interface-design/SKILL.md",
+            "purpose": "后端模块和接口契约审查"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "security_sensitive",
+            "name": "security-and-hardening",
+            "path": "/Users/yuanyi/.claude/skills/security-and-hardening/SKILL.md",
+            "purpose": "安全边界审查"
+          }
+        ],
+        "prohibited": [
+          "business-code-modification",
+          "frontend-architecture-review"
+        ]
+      },
+      "capabilities": [
+        "read_project",
+        "write_review_report",
+        "bash_validation"
+      ]
+    },
+    "frontend-architect-reviewer": {
+      "cc_agent_type": "vibe-coding-runtime:frontend-architect-reviewer",
+      "ruc_types": [
+        "frontend_architecture_review"
+      ],
+      "playbook": "playbooks/frontend-architect-reviewer.md",
+      "skills": [
+        "frontend-ui-engineering"
+      ],
+      "conditional_skills": {
+        "browser_or_ui": "browser-testing-with-devtools"
+      },
+      "skill_paths": {
+        "frontend-ui-engineering": "/Users/yuanyi/.claude/skills/frontend-ui-engineering/SKILL.md",
+        "browser-testing-with-devtools": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "frontend-ui-engineering",
+            "path": "/Users/yuanyi/.claude/skills/frontend-ui-engineering/SKILL.md",
+            "purpose": "前端结构、交互、响应式与可访问性审查"
+          }
+        ],
+        "conditional": [
+          {
+            "condition": "browser_or_ui",
+            "name": "browser-testing-with-devtools",
+            "path": "/Users/yuanyi/.claude/skills/browser-testing-with-devtools/SKILL.md",
+            "purpose": "浏览器运行时架构与可访问性证据"
+          }
+        ],
+        "prohibited": [
+          "business-code-modification",
+          "backend-architecture-review"
+        ]
+      },
+      "capabilities": [
+        "read_project",
+        "write_review_report",
+        "bash_validation"
+      ]
+    },
+    "technical-writer": {
+      "cc_agent_type": "vibe-coding-runtime:technical-writer",
+      "ruc_types": [
+        "technical_documentation"
+      ],
+      "playbook": "playbooks/technical-writer.md",
+      "skills": [
+        "documentation-and-adrs"
+      ],
+      "conditional_skills": {},
+      "skill_paths": {
+        "documentation-and-adrs": "/Users/yuanyi/.claude/skills/documentation-and-adrs/SKILL.md"
+      },
+      "skill_policy": {
+        "required": [
+          {
+            "name": "documentation-and-adrs",
+            "path": "/Users/yuanyi/.claude/skills/documentation-and-adrs/SKILL.md",
+            "purpose": "基于已确认事实的交付总结和决策交接"
+          }
+        ],
+        "conditional": [],
+        "prohibited": [
+          "state-file-modification",
+          "unverified-completion-claim"
+        ]
+      },
+      "capabilities": [
+        "read_project",
+        "write_ruc_scope",
+        "bash_validation",
+        "local_git"
+      ]
+    }
+  }
+}

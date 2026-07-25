@@ -1,0 +1,12 @@
+{
+  "description": "vibe-coding-runtime governance hooks; all scripts are no-ops outside a V4 Vibe project.",
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "session-start"]}]}],
+    "PreCompact": [{"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "pre-compact"]}]}],
+    "PreToolUse": [{"matcher": "TeamCreate|Agent|Write|Edit|Bash|TaskCreate|TaskUpdate|SendMessage", "hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.py"]}]}],
+    "PostToolUse": [{"matcher": "TeamCreate|Agent|SendMessage", "hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "post-tool"]}]}],
+    "SubagentStart": [{"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "subagent-start"]}]}],
+    "TaskCreated": [{"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "task-created"]}]}],
+    "TaskCompleted": [{"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/bridge.py", "--event", "task-completed"]}]}]
+  }
+}

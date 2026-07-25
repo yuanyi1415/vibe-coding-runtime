@@ -1,0 +1,7 @@
+{
+  "name": "vibe-coding-runtime",
+  "version": "4.3.0",
+  "description": "以 Claude Code Agent Teams 为执行层、以 RUC 与证据门禁为治理层的软件研发协作插件。",
+  "author": {"name": "yuanyi"},
+  "keywords": ["vibe-coding", "agent-teams", "governance", "software-delivery"]
+}

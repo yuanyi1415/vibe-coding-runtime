@@ -1,0 +1,36 @@
+{
+  "version": 4,
+  "max_implementation_rucs_per_iteration": 4,
+  "_note": "V4 阶段流水线。固定角色阶段只能使用声明角色；每个迭代的 implementation 最多 4 个 RUC，Owner 只能是 backend 或 frontend。",
+  "modes": {
+    "full_delivery": [
+      {"key":"iteration-product","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
+      {"key":"iteration-architecture","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["iteration-product"]},
+      {"key":"iteration-test","role":"tester","cardinality":"one","ruc_kind":"test_design","reviews":[],"after":["iteration-architecture"]},
+      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["iteration-test"]},
+      {"key":"test","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["implementation"],"after_status":{"implementation":"test"}},
+      {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
+    ],
+    "direct_development": [
+      {"key":"scope-check","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
+      {"key":"tech-review","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["scope-check"]},
+      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["tech-review"]},
+      {"key":"test","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["implementation"],"after_status":{"implementation":"test"}},
+      {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
+    ],
+    "continued_development": [
+      {"key":"status-check","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
+      {"key":"tech-impact","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["status-check"]},
+      {"key":"iteration-test","role":"tester","cardinality":"one","ruc_kind":"test_design","reviews":[],"after":["tech-impact"]},
+      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["tech-impact","iteration-test"]},
+      {"key":"test","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["implementation"],"after_status":{"implementation":"test"}},
+      {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
+    ],
+    "bug_fix": [
+      {"key":"impact-analysis","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
+      {"key":"architecture-impact","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["impact-analysis"],"optional":true},
+      {"key":"fix","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code"],"after":["impact-analysis"],"optional_after":["architecture-impact"]},
+      {"key":"verify","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["fix"],"after_status":{"fix":"test"}}
+    ]
+  }
+}

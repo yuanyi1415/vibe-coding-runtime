@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "yuanyi-local",
+  "description": "Yuanyi 的本地 Claude Code 插件市场。",
+  "owner": {
+    "name": "yuanyi"
+  },
+  "plugins": [
+    {
+      "name": "vibe-coding-runtime",
+      "description": "以 Claude Code Agent Teams 为执行层、以 RUC 与证据门禁为治理层的软件研发协作插件。",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

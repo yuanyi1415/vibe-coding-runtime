@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Runtime state (project-specific, not part of the framework)
+.vibe-coding/
+
+# IDE
+.idea/
+.vscode/
