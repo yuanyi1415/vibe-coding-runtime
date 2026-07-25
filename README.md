@@ -155,6 +155,19 @@ vibe.py transition-ruc --ruc RU-xxx --to running
 
 ---
 
+## 安装
+
+```bash
+# 1. 安装 Claude Code 插件
+# 从 Claude Code 设置中安装 vibe-coding-runtime 插件
+
+# 2. 注册 Lead Agent Type
+cp agent-types/vibe-coding-lead.md ~/.claude/agents/vibe-coding-lead.md
+
+# 3. 在项目目录中启动
+claude --agent vibe-coding-lead
+```
+
 ## License
 
 MIT
