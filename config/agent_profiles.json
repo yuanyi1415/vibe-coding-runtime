@@ -25,15 +25,15 @@
       },
       "required_runtime_materials": [
         {
-          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/skills/vibe-coding/SKILL.md",
+          "path": "/Users/yuanyi/Desktop/Claude Code/runtime/skills/vibe-coding/SKILL.md",
           "purpose": "runtime 启动与运行协议"
         },
         {
-          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md",
+          "path": "/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md",
           "purpose": "冻结的 V4 冲突裁决与阶段契约"
         },
         {
-          "path": "/Users/yuanyi/Projects/vibe-coding-runtime/playbooks/lead.md",
+          "path": "/Users/yuanyi/Desktop/Claude Code/runtime/playbooks/lead.md",
           "purpose": "Lead 调度次序与异常路由"
         }
       ],

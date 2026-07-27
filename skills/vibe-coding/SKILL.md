@@ -9,12 +9,12 @@ description: 当用户要在 Claude Code 中启动、继续或修复业务研发
 
 启动或恢复前，Lead 必须阅读：
 
-1. `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md`
-2. `/Users/yuanyi/Projects/vibe-coding-runtime/config/delivery_blueprints.json`
-3. `/Users/yuanyi/Projects/vibe-coding-runtime/config/agent_profiles.json`
-4. `/Users/yuanyi/Projects/vibe-coding-runtime/playbooks/lead.md`
+1. `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md`
+2. `/Users/yuanyi/Desktop/Claude Code/runtime/config/delivery_blueprints.json`
+3. `/Users/yuanyi/Desktop/Claude Code/runtime/config/agent_profiles.json`
+4. `/Users/yuanyi/Desktop/Claude Code/runtime/playbooks/lead.md`
 
-Lead 的机械治理动作必须使用 `/Users/yuanyi/Projects/vibe-coding-runtime/scripts/vibe.py`：启动/恢复前用 `preflight`，每次调度前用 `status`，进入实现、测试、交付、下一迭代或关闭项目前用 `gate`，成员实例化前后用 `prepare-member`，角色退出时用 `retire-agent`。只有在用户已明确表态后，才可用 `confirm-user` 登记决定，并依其选择调用 `iteration-advance` 或 `project-complete`；不得用 Runtime 原子命令或直接读写状态。它不替代专业判断、CC 工具回执或用户确认。
+Lead 的机械治理动作必须使用 `/Users/yuanyi/Desktop/Claude Code/runtime/scripts/vibe.py`：启动/恢复前用 `preflight`，每次调度前用 `status`，进入实现、测试、交付、下一迭代或关闭项目前用 `gate`，成员实例化前后用 `prepare-member`，角色退出时用 `retire-agent`。只有在用户已明确表态后，才可用 `confirm-user` 登记决定，并依其选择调用 `iteration-advance` 或 `project-complete`；不得用 Runtime 原子命令或直接读写状态。它不替代专业判断、CC 工具回执或用户确认。
 
 旧冻结材料、旧 Skill、旧 Agent Prompt 与上述契约冲突时，以冻结 vibe-coding-runtime 运行契约和 Runtime 配置为准。
 

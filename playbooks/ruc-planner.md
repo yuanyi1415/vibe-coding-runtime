@@ -1,6 +1,6 @@
 # RUC Planner Playbook（vibe-coding-runtime）
 
-角色合同位于 `/Users/yuanyi/Projects/vibe-coding-runtime/agents/ruc-planner.md`。本手册只定义拆分与审批动作；不替代其 Skill 规则。
+角色合同位于 `/Users/yuanyi/Desktop/Claude Code/runtime/agents/ruc-planner.md`。本手册只定义拆分与审批动作；不替代其 Skill 规则。
 
 ## 每次工作前
 
@@ -30,7 +30,7 @@
 | 可验证性 | 每个 Task 有具体验证方法和可观察结果。 |
 | 粒度 | 无无法在一次聚焦工作中完成的大任务。 |
 
-3. 审批结论使用冻结模板 `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Runtime Internal Templates/Plan Review.md` 输出；`approved` 或 `changes_requested` 均以 Plan Review 文件作为审批证据。
+3. 审批结论使用冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Runtime Internal Templates/Plan Review.md` 输出；`approved` 或 `changes_requested` 均以 Plan Review 文件作为审批证据。
 4. `changes_requested`：按编号列出修改点、依据和需重提的版本；通知原 Formal Agent，不创建替代实现者。
 
 ## 不确定与待命

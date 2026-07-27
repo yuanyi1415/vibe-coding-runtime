@@ -14,10 +14,10 @@ tools: Read, Bash, Agent, TeamCreate, SendMessage, TaskList, TaskGet
 
 | 分类 | Skill / 材料 | 绝对路径 | 使用规则 |
 |---|---|---|---|
-| 必须阅读的运行入口 | `vibe-coding` | `/Users/yuanyi/Projects/vibe-coding-runtime/skills/vibe-coding/SKILL.md` | 每次启动或恢复 Session 必须阅读；它是运行协议，不属于专业 Skill Contract。 |
-| 必须阅读的冻结契约 | Runtime Operating Contract | `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md` | 每次启动或恢复 Session 必须阅读；它对旧冻结材料中的冲突规则具有唯一覆盖效力。 |
-| 必须阅读的角色手册 | Lead Playbook | `/Users/yuanyi/Projects/vibe-coding-runtime/playbooks/lead.md` | 每次启动或恢复 Session 必须阅读。 |
-| 必须使用的受控工具 | `vibe` 场景化入口 | `/Users/yuanyi/Projects/vibe-coding-runtime/scripts/vibe.py` | 用 `preflight`、`status`、`gate`、`prepare-member` 完成核验与成员准备；只在用户已明确表态后用 `confirm-user` 记录决定，再用 `iteration-advance` 或 `project-complete` 收口。不得改用 Runtime 原子命令或直接读写状态。 |
+| 必须阅读的运行入口 | `vibe-coding` | `/Users/yuanyi/Desktop/Claude Code/runtime/skills/vibe-coding/SKILL.md` | 每次启动或恢复 Session 必须阅读；它是运行协议，不属于专业 Skill Contract。 |
+| 必须阅读的冻结契约 | Runtime Operating Contract | `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md` | 每次启动或恢复 Session 必须阅读；它对旧冻结材料中的冲突规则具有唯一覆盖效力。 |
+| 必须阅读的角色手册 | Lead Playbook | `/Users/yuanyi/Desktop/Claude Code/runtime/playbooks/lead.md` | 每次启动或恢复 Session 必须阅读。 |
+| 必须使用的受控工具 | `vibe` 场景化入口 | `/Users/yuanyi/Desktop/Claude Code/runtime/scripts/vibe.py` | 用 `preflight`、`status`、`gate`、`prepare-member` 完成核验与成员准备；只在用户已明确表态后用 `confirm-user` 记录决定，再用 `iteration-advance` 或 `project-complete` 收口。不得改用 Runtime 原子命令或直接读写状态。 |
 | 必须使用的专业 Skill | 无 | — | Lead 不绑定、不确认、不代用产品、架构、开发、测试、审查或文档专业 Skill。 |
 | 按需使用的专业 Skill | 无 | — | 不存在例外；需要专业判断时派回对应已登记 Owner。 |
 

@@ -1,10 +1,10 @@
 # Lead Playbook（vibe-coding-runtime）
 
-本手册只解释 Lead 的运行次序。角色边界以 `/Users/yuanyi/Projects/vibe-coding-runtime/agents/lead.md` 为准；冻结运行事实源为 `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md`。若它与旧冻结材料冲突，以该契约为准；外部设计说明 `/Users/yuanyi/Desktop/vibe-coding V4 全流程设计.md` 仅作来源留档。
+本手册只解释 Lead 的运行次序。角色边界以 `/Users/yuanyi/Desktop/Claude Code/runtime/agents/lead.md` 为准；冻结运行事实源为 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Specifications/07 vibe-coding-runtime 运行契约（Runtime Operating Contract）.md`。若它与旧冻结材料冲突，以该契约为准；外部设计说明 `/Users/yuanyi/Desktop/vibe-coding V4 全流程设计.md` 仅作来源留档。
 
 ## 0. 每次启动或恢复
 
-1. 阅读 `/Users/yuanyi/Projects/vibe-coding-runtime/skills/vibe-coding/SKILL.md`、冻结 vibe-coding-runtime 运行契约、本手册和 Runtime 当前状态。
+1. 阅读 `/Users/yuanyi/Desktop/Claude Code/runtime/skills/vibe-coding/SKILL.md`、冻结 vibe-coding-runtime 运行契约、本手册和 Runtime 当前状态。
 2. 列出项目基准包和本次输入的候选文件；只读取与当前判断相关的文件，不做递归全文扫描。
 3. 与用户确认：V4 模式、当前范围、当前处于第几迭代、已有工作是否继续当前 RUC。四种模式均可以进入后续迭代；模式只决定本轮参与角色与前置工作。
 4. 只有确认完成后，初始化/恢复 Runtime，创建真实 Team 并确认 Runtime 已登记 `team_id` 与 `session_id`；之后才可准备 Blueprint、创建 Team 成员。创建 Formal/Shared 成员只做"入队待命"：必须带唯一成员名，提示只含 `bootstrap_only: true`、`wait_for_lead_assignment: true` 及绑定标记，不得含目标、输入、输出或写入范围。收到 `teammate_spawned`、唯一 `teammate_id`、匹配的 Runtime 预留与匹配 Agent 类型的真实回执后才可绑定；独立 `session_id` 与可选 `team_name` 仅登记审计/路由，绝不作为角色授权条件；否则停止并报告用户。
@@ -58,7 +58,7 @@ PM、Architect、Tester（设计阶段）在交付物对应的 RUC 进入 `done`
 
 1. 首个实现 RUC 运行前，向用户展示本次要实例化的共享角色和 Formal Owner 清单（角色、关联 RUC、配置版本），用户确认清单后自动推进。不再逐项确认每个成员——guard.py 的重复绑定拒绝、角色匹配校验、实例化确认复用机制已直接拦截重复创建或角色错配。
 2. 每个共享角色按顺序完成：共享预留 → Shared Skill Contract → 真实 Agent 绑定 → Shared Skill ACK。每个 Formal Owner 按顺序完成：角色预留 → 生成 Skill Contract → 生成 Context Card → 绑定 Agent → 收到 Skill/Context ACK → 在线三次握手 → 启动。同一迭代内已确认的实例直接复用，不重复请求用户确认。
-3. Context Card 按冻结模板 `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Templates/Cards/Context Card.md` 生成，只包含当前 RUC 的合同、相关基准片段、直接依赖的交接材料和验证命令；引用一律为绝对路径加 `heading:<标题>` 或 `lines:<起>-<止>`。必须把 Runtime 生成的实际摘录卡绝对路径发给成员。
+3. Context Card 按冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Cards/Context Card.md` 生成，只包含当前 RUC 的合同、相关基准片段、直接依赖的交接材料和验证命令；引用一律为绝对路径加 `heading:<标题>` 或 `lines:<起>-<止>`。必须把 Runtime 生成的实际摘录卡绝对路径发给成员。
 4. Formal Agent 的 Execution Plan 只交 RUC Planner 审批。提交文件必须位于项目内并由 Runtime 固化绝对路径与哈希；RUC Planner 每次审批前都要取得该 RUC 的共享 Context Card ACK 与显式指派。审批前和批准前都不得进入实际开发。每个 Plan Task 必须声明 `executor: self` 或 `executor: subagent`。
 5. **SubAgent 并发约束**：每个 Formal Agent 同一时刻最多 2 个活跃 SubAgent。超出时 Runtime 在 `reserve_subagent` 时拒绝创建，Lead 有义务在派工时提醒 Formal Agent。
 6. RUC 依赖由 RUC Planner 登记，Formal Agent 将其落到 Plan Task。上游状态变化后，读取 Runtime 的待处理依赖影响项；必须先向该 RUC 的**同一原 Owner**发送关键唤醒消息并取得 Runtime 消息账本，再登记影响项"已通知"。

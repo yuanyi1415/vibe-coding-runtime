@@ -83,4 +83,4 @@ required_reviews:
 
 ## 7. RUC 生成规范
 
-详见 `/Users/yuanyi/Projects/vibe-coding-runtime/assets/frozen/Templates/Responsibility Unit/Responsibility Unit Contract（RUC）生成规范.md`
+详见 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Responsibility Unit/Responsibility Unit Contract（RUC）生成规范.md`

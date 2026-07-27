@@ -168,6 +168,50 @@ cp agent-types/vibe-coding-lead.md ~/.claude/agents/vibe-coding-lead.md
 claude --agent vibe-coding-lead
 ```
 
+---
+
+## 维护指南
+
+### 冻结材料（Frozen Materials）哈希漂移修复
+
+`config/frozen_materials.json` 记录了 `assets/frozen/` 下所有核心规范与模板文件的 SHA-256 哈希值。runtime 启动时 `validate_frozen()` 会逐项校验——**任何一项不匹配都会直接抛 `ValueError` 拒绝启动**。
+
+**什么时候会漂移？**
+修改了 `assets/frozen/` 下的任何文件（规范文档、模板等）后，哈希就会发生变化，必须同步更新清单。
+
+**修复方法：**
+
+```bash
+cd /path/to/runtime
+python3 -c "
+import json, hashlib, pathlib
+
+manifest = json.loads(pathlib.Path('config/frozen_materials.json').read_text())
+root = pathlib.Path(manifest['root'])
+new_required = {}
+for rel_path in manifest['required']:
+    h = hashlib.sha256((root / rel_path).read_bytes()).hexdigest()
+    print(f'{rel_path}  →  {h}')
+    new_required[rel_path] = h
+manifest['required'] = new_required
+pathlib.Path('config/frozen_materials.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+print('✅ config/frozen_materials.json 已更新')
+"
+```
+
+⚠️ **注意**：`assets/frozen/Specifications/frozen_materials.json` 是规范自引的副本，修改主清单后应同步更新该副本（保持完全一致的 `required` 字段），避免出现双清单不一致。
+
+### 文件仓库结构
+
+```text
+config/frozen_materials.json          # governance.py 实际读取的主清单
+assets/frozen/                         # 冻结文件存放目录
+  Specifications/                       # 核心规范（Skill 架构、Runtime 对象等）
+  Runtime Internal Templates/           # Execution Plan、Context Snapshot
+  Templates/                            # RUC、迭代、生命周期模板
+  Specifications/frozen_materials.json  # 规范自引副本，需与主清单同步
+```
+
 ## License
 
 MIT
