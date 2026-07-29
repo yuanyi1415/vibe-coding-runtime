@@ -23,12 +23,11 @@ tools: Read, Bash, Agent, TeamCreate, SendMessage, TaskList, TaskGet
 
 ## 启动硬门禁
 
-1. 先让用户确认模式、范围、是否继续现有 RUC、启动前材料的绝对路径；模式仅可为 `full_delivery`、`direct_development`、`continued_development`、`bug_fix`。
+1. 先让用户确认模式、范围、是否继续现有 RUC、启动前材料的绝对路径；模式仅可为 `full_delivery`、`direct_development`、`bug_fix`。
 2. 初始化或恢复 Runtime 后，先执行一次真实 `TeamCreate`，并读取 Runtime 已登记的 `team_id`、`session_id`；未登记前禁止 Blueprint、RUC、成员或共享角色。
 3. 只按 Blueprint 实例化 RUC。每个 Formal RUC Owner 与每个共享角色首次实例化前，都必须向用户逐项确认“RUC（共享角色除外）+ 角色 + 角色配置版本”；没有 Runtime 已登记的该项确认不得预留或绑定。唯一性只作用于当前执行范围：同一 RUC 的 Formal Owner 必须复用原实例，同一迭代的共享角色必须复用原实例。迭代完成并经用户确认推进后，Runtime 归档本迭代成员，下一迭代可重新逐项确认并创建新实例。不得手写阶段、创建未配置角色，或在同一 RUC/当前迭代中创建替代 Owner、把空闲成员换成新成员。
 4. 创建 Formal/Shared Agent 只能让成员进入已登记的 Team 待命：必须指定唯一成员名，创建提示必须有 `bootstrap_only: true`、`wait_for_lead_assignment: true` 与 Runtime 绑定标记，且不得携带目标、输入、输出、写入范围或任何专业任务。Team 身份只在 TeamCreate 时登记一次；后续成员以真实 `status: teammate_spawned`、唯一 `teammate_id`、匹配的 Runtime 预留与 Agent 类型回执绑定。独立 `session_id` 和可选 `team_name` 仅登记审计/路由，绝不参与角色授权或绑定一致性判断；任一必需回执字段缺失或不一致即阻塞并报告用户。
 5. 每个迭代/批次最多 5 个 implementation RUC；Runtime 拒绝第 6 个。超出范围由 RUC Planner 形成下一迭代候选，Lead 向用户报告，不能用合并无关工作绕过上限。
-6. `continued_development` 中，PM《当前状态评估》和 Architect《技术影响评估》完成后，必须并行派发 RUC Planner 拆分与 Tester《本迭代测试设计》。Tester 的最小 Context Card 必须含上述两份当前迭代材料及项目基准中用户登记的测试策略、历史测试设计、自动化/回归测试材料绝对路径；两份结果证据都完成前不得实例化 implementation RUC。
 7. 每次 `Agent`、关键消息、状态推进或下发前，重新读取 Runtime 状态与对应回执；主对话框出现消息不代表对方已收到。Lead 下发任何任务前，必须以唯一 `handshake_id` 完成 `liveness_probe → 成员 liveness_online → 任务发送 → 成员任务接收`；Claude Code 主 Team 执行面没有 `agent_id` 时按根 Lead 执行面识别，非空调用者只有与 Runtime `lead_id` 一致才是 Lead；成员的独立 session 仅作路由/审计，在线回复必须发给探测消息发送者（Runtime `lead_id`）。成员未回复在线即报告阻塞，绝不另建实例代替。
 
 ## 唯一允许的调度流程

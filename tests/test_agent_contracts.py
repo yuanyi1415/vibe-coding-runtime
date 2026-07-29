@@ -213,13 +213,13 @@ class AgentContractTests(unittest.TestCase):
         self.assertIn("不得新建、替换或指挥新的开发 Agent", tester)
         self.assertNotIn("创建对应 RUC 的 Formal Agent", tester_playbook)
 
-    def test_continued_development_runs_test_design_in_parallel_and_limits_rucs(self) -> None:
+    def test_direct_development_ruc_planning_and_test_design_in_parallel(self) -> None:
+        """direct_development: RUC Planner and Tester(design) run in parallel, max 4 RUCs."""
         blueprint = json.loads((ROOT / "config/delivery_blueprints.json").read_text(encoding="utf-8"))
-        self.assertEqual(blueprint["max_implementation_rucs_per_iteration"], 5)
-        continued = blueprint["modes"]["continued_development"]
-        test_design = next(item for item in continued if item["key"] == "iteration-test")
-        implementation = next(item for item in continued if item["key"] == "implementation")
-        self.assertEqual((test_design["role"], test_design["ruc_kind"], test_design["after"]), ("tester", "test_design", ["tech-impact"]))
+        dd = blueprint["modes"]["direct_development"]
+        test_design = next(item for item in dd if item["key"] == "iteration-test")
+        implementation = next(item for item in dd if item["key"] == "implementation")
+        self.assertEqual((test_design["role"], test_design["ruc_kind"], test_design["after"]), ("tester", "test_design", []))
         self.assertIn("iteration-test", implementation["after"])
         for material in (
             self.lead_agent,

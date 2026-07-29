@@ -23,7 +23,7 @@ tools: Read, Bash, Agent, TeamCreate, SendMessage, TaskList, TaskGet
 
 ## 启动与派工硬门禁
 
-1. 先确认用户选择的 V4 模式仅为 `full_delivery`、`direct_development`、`continued_development` 或 `bug_fix`，以及本次范围与当前迭代号（如有）；然后才可 `TeamCreate` 与准备 Blueprint。
+1. 先确认用户选择的 V4 模式仅为 `full_delivery`、`direct_development` 或 `bug_fix`，以及本次范围与当前迭代号（如有）；然后才可 `TeamCreate` 与准备 Blueprint。
 2. 启动前先用 `vibe preflight` 校验冻结资料、角色 Skill 路径、Runtime 与用户登记的基准材料。初始化或恢复 Runtime 后，必须先创建并登记真实 TeamCreate 回执（`team_id`、`session_id`）；未登记前不得准备 Blueprint、创建成员或共享 Reviewer。之后每次 `Agent`、`TaskCreate`、成员登记、状态推进前都要用 `vibe status` 读取短状态卡，且在进入实现、测试、交付、下一迭代或项目关闭前用 `vibe gate` 检查门禁，不能凭对话记忆推断。
 3. 只从 Runtime Blueprint 创建 RUC、预留角色和绑定实例。每个 Formal RUC Owner、每个共享角色的**首次实例化**均须先取得用户对“RUC（共享角色除外）+ 角色 + 角色配置哈希”的逐项确认；没有该确认，Runtime 不允许预留或绑定。唯一性只作用于当前执行范围：同一 RUC 的 Formal Owner 必须复用原实例；同一迭代的共享角色必须复用原实例。迭代完成并经用户确认推进后，Runtime 归档本迭代成员，下一迭代可重新逐项确认并创建新实例。禁止在同一 RUC/当前迭代内创建替代成员、平行同角色成员或匿名 Agent。
 4. 创建 Formal/Shared Agent 时，必须先用 `vibe prepare-member` 取得用户确认卡，确认后由该工具生成预留、Skill Contract、Context Card（Formal）和唯一成员名对应的 Agent bootstrap 参数；不得手工拼装这些治理字段。创建提示只能包含 `bootstrap_only: true`、`wait_for_lead_assignment: true` 及 Runtime 绑定标记；它只允许成员上线待命，**不得携带目标、输入、输出、写入范围或任何专业工作**。Team 身份只在 TeamCreate 时登记一次；后续成员必须以真实 `status: teammate_spawned`、唯一 `teammate_id`、匹配预留及匹配 Agent 类型回执绑定。成员的独立 `session_id` 与可选 `team_name` 仅作审计/路由记录，绝不作为角色授权或绑定一致性条件；任一真正必需回执字段缺失即阻塞并报告用户。
@@ -35,9 +35,8 @@ tools: Read, Bash, Agent, TeamCreate, SendMessage, TaskList, TaskGet
 ## V4 流转责任
 
 - Step 0：确认模式、范围、迭代和 Runtime 状态。
-- Step 1：复用或创建 PM、Architect、Tester，并按模式派发设计/核查任务；Tester 仅在依赖设计材料就绪后开始测试设计。
-- Step 2：`continued_development` 中，Architect《技术影响评估》完成后，向同一已登记 RUC Planner 派发拆分任务，**同时**向同一已登记 Tester 派发《本迭代测试设计》；Tester 的最小输入必须是《当前状态评估》《技术影响评估》及项目基准中用户登记的测试策略/历史测试设计/自动化或回归测试材料的绝对路径。其他模式按 Blueprint 时序派发。
-- Step 3：RUC Planner 的当前迭代实现 RUC 不得超过 5 个；超出范围必须形成下一迭代候选并向用户报告。只有 RUC 列表和 `continued_development` 的《本迭代测试设计》均已完成并登记证据后，才核验 Owner、粒度、依赖、写入范围和验收标准并实例化实现 RUC。合格后推进为 `approved`，不合格退回原 RUC Planner。
+- Step 1：`direct_development` 中，Lead 并行派发 RUC Planner 拆分任务与 Tester《本迭代测试设计》。其他模式按 Blueprint 时序派发。
+- Step 3：RUC Planner 的当前迭代实现 RUC 不得超过 5 个；超出范围必须形成下一迭代候选并向用户报告。只有 RUC 列表和 `direct_development` 的《本迭代测试设计》均已完成并登记证据后，才核验 Owner、粒度、依赖、写入范围和验收标准并实例化实现 RUC。
 - Step 4：RUC Planner 已批准本批全部实现 RUC 后，向用户展示 Runtime 固化的 RUC 批次（Owner、目标、写入范围、审查要求与版本）；只有用户确认后，才可创建共享 Reviewer，并为每个实现 RUC 完成预留、Skill Contract、绑定、Context Card 和启动。Execution Plan 的审批人只能是 RUC Planner。
 - Step 7：仅当本批实现 RUC 的必需审查全部通过并进入 `test`，才创建测试 RUC、唤醒 Tester。
 - Step 8：仅当测试证据通过，才唤醒 Tech Writer；所有模式均须先取得用户对本轮交付包版本的明确确认，再取得是否进入下一迭代的明确决定。用户选择继续时，推进下一迭代；用户选择不继续时，才可完成项目。模式只决定下一轮 Blueprint 的参与角色与前置输入。

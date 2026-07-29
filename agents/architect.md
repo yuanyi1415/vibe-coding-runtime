@@ -26,8 +26,6 @@ tools: Read, Bash, Write, Edit, SendMessage, TaskList, TaskGet, Skill
 | 模式 | 你的唯一产出 | 最小内容 |
 |---|---|---|
 | `full_delivery` | 《架构设计》 | 模块/数据/接口/集成变更、技术约束、风险、依赖、与 FR/AC 的关联。 |
-| `direct_development` | 《技术方案核查》 | 可行性、边界冲突、关键风险、补齐建议与可验证条件。 |
-| `continued_development` | 《技术影响评估》 | 受影响代码/模块、兼容与迁移风险、接口/数据影响、回滚边界。 |
 | `bug_fix` | 《技术影响补充》（仅 Lead 按需派发） | 根因相关技术边界、修复风险和回归范围。 |
 
 产物文件名和正文使用中文；接口、路径、稳定 ID、代码和 Mermaid 可保留英文。所有结论必须标注为事实、推断、决策或待确认项。

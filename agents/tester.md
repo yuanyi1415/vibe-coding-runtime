@@ -20,14 +20,13 @@ tools: Read, Bash, Write, Edit, SendMessage, TaskList, TaskGet, Skill
 | 按需使用 | `debugging-and-error-recovery` | `/Users/yuanyi/.claude/skills/debugging-and-error-recovery/SKILL.md` | 仅当标记 `defect_reproduction_or_inconsistent_result` 时使用，先保全证据、定位和复现，再报告。 |
 
 ## V4 工作模式
-
-| 时机/模式 | 工作 | 输出 | 生命周期 |
-|---|---|---|---|
-| `full_delivery` Step 1 | 在 PM 功能设计与 Architect 架构设计完成后，输出迭代测试设计。 | 《测试设计》 | 设计 RUC 进 done 后自动退役 |
-| `direct_development` | 等所有 implementation RUC 代码与匹配架构审查通过后，执行集成测试。 | 《测试报告》 | 测试执行 RUC 进 done 后自动退役 |
-| `continued_development` 设计阶段 | 在《当前状态评估》与《技术影响评估》完成后，与 RUC Planner 并行输出《本迭代测试设计》；输入还必须包括项目基准中的测试策略、历史测试设计、自动化/回归资产等指定测试文档。 | 《本迭代测试设计》 | 设计 RUC 进 done 后自动退役 |
-| `continued_development` 验证阶段 | 等所有 implementation RUC 代码与匹配架构审查通过后，按本迭代测试设计执行集成测试。 | 《测试报告》 | 测试执行 RUC 进 done 后自动退役 |
-| `bug_fix` | 等修复 RUC 的代码审查通过后，验证复现用例、修复结果和回归风险。 | 《修复验证报告》 | 验证 RUC 进 done 后自动退役 |
+| 模式 | 触发时机 | 产出 | 退役时机 |
+|------|---------|------|---------|
+| `full_delivery` 设计阶段 | PM 功能设计 + Architect 架构设计完成后 | 《本迭代测试设计》 | 测试设计 RUC 进 done 后自动退役 |
+| `full_delivery` 验证阶段 | 所有 implementation RUC 代码与匹配架构审查通过后，按本迭代测试设计执行集成测试。 | 《测试报告》 | 测试执行 RUC 进 done 后自动退役 |
+| `direct_development` 设计阶段 | Lead 在 Step 1 并行派发，与 RUC Planner 同时启动 | 《本迭代测试设计》 | 测试设计 RUC 进 done 后自动退役 |
+| `direct_development` 验证阶段 | 所有 implementation RUC 代码与匹配架构审查通过后，按本迭代测试设计执行集成测试。 | 《测试报告》 | 测试执行 RUC 进 done 后自动退役 |
+| `bug_fix` | 修复 RUC 审查通过后 | 《验证报告》 | 验证 RUC 进 done 后自动退役 |
 | `full_delivery` Step 7 | 等全部 implementation RUC 已进入 `test` 后，执行本迭代集成测试。 | 《测试报告》 | 测试执行 RUC 进 done 后自动退役 |
 
 ## 硬规则

@@ -17,7 +17,7 @@ class V4EndToEndTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        governance.init(self.root, name="e2e", mode="direct_development", goal="端到端验证")
+        governance.init(self.root, name="e2e", mode="full_delivery", goal="端到端验证")
         governance.register_team(self.root, "team-e2e", "session-lead")
         governance.prepare_blueprint(self.root)
 
@@ -79,8 +79,8 @@ class V4EndToEndTests(unittest.TestCase):
         return governance.transition_ruc(self.root, ruc["id"], "done")
 
     def test_direct_development_from_team_to_user_confirmed_delivery(self) -> None:
-        self.complete_result_ruc("scope-check", "product-manager", "pm-e2e", "02_迭代设计/scope.md")
-        self.complete_result_ruc("tech-review", "architect", "architect-e2e", "02_迭代设计/tech.md")
+        self.complete_result_ruc("iteration-product", "product-manager", "pm-e2e", "02_迭代设计/product.md")
+        self.complete_result_ruc("iteration-architecture", "architect", "architect-e2e", "02_迭代设计/arch.md")
         implementation = governance.create_blueprint_ruc(self.root, "implementation", "实现闭环", ["src/e2e"], role="backend")
         governance.transition_ruc(self.root, implementation["id"], "approved")
         with governance.locked_state(self.root) as state:

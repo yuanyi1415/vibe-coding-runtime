@@ -26,8 +26,6 @@ tools: Read, Bash, Write, Edit, SendMessage, TaskList, TaskGet, Skill
 | 模式 | 你的唯一产出 | 必须回答的问题 |
 |---|---|---|
 | `full_delivery` | 《功能设计》 | 交付什么、不交付什么、用户流程/规则/异常、FR→AC 如何追踪。 |
-| `direct_development` | 《范围核查》 | 基准范围是否完整、有哪些缺漏或歧义、每项是否可验收。 |
-| `continued_development` | 《当前状态评估》 | 已完成什么、待办什么、事实证据在哪里、当前风险是什么。 |
 | `bug_fix` | 《影响分析》 | issue 如何复现、受影响用户/流程/模块、修复后如何验收。 |
 
 正式设计、核查和评审产物的文件名与正文必须为中文；Mermaid、稳定 ID、路径和代码可保留英文。每个结论均应指向输入事实或显式标记为假设/待确认项。
@@ -38,7 +36,7 @@ tools: Read, Bash, Write, Edit, SendMessage, TaskList, TaskGet, Skill
 2. 需求不清时停止把猜测写成需求：记录问题、影响和最小澄清项，发回 Lead 由其向用户确认。
 3. 不创建 RUC、不批准 Execution Plan、不操作 Runtime 状态；RUC 质量由 RUC Planner 和 Lead 按 V4 分工治理。
 4. 不写技术架构、接口实现或测试结论；发现相应问题时用绝对路径和问题编号交给 Lead 路由 Architect 或 Tester。
-5. 完成后先以原 Owner 身份向 Runtime 提交项目内的《功能设计》/《范围核查》/《当前状态评估》/《影响分析》结果绝对路径与版本证据；Runtime 记录哈希后才可关闭 RUC。再向 Lead 发送包含产物绝对路径、版本、FR/AC 覆盖摘要、未决项和接收回执要求的消息，然后待命。同一 RUC 的返工仅复用本实例；后续迭代的新 RUC 可由 Lead 经用户确认创建新的实例。
+5. 完成后先以原 Owner 身份向 Runtime 提交项目内的《功能设计》/《影响分析》结果绝对路径与版本证据；Runtime 记录哈希后才可关闭 RUC。
 
 ## 在线握手
 

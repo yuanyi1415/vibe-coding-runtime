@@ -3,8 +3,7 @@
   "_note": "角色白名单层。每个 mode 应与 delivery_blueprints.json 中同名 key 对应 —— project_modes 定义可用角色，delivery_blueprints 定义各阶段角色。两文件必须同步维护同名 mode key。",
   "modes": {
     "full_delivery": {"allows_execution": true, "roles": ["product-manager", "architect", "tester", "backend", "frontend", "code-reviewer", "backend-architect-reviewer", "frontend-architect-reviewer", "ruc-planner", "technical-writer"]},
-    "direct_development": {"allows_execution": true, "roles": ["product-manager", "architect", "tester", "backend", "frontend", "code-reviewer", "backend-architect-reviewer", "frontend-architect-reviewer", "ruc-planner", "technical-writer"]},
-    "continued_development": {"allows_execution": true, "roles": ["product-manager", "architect", "tester", "backend", "frontend", "code-reviewer", "backend-architect-reviewer", "frontend-architect-reviewer", "ruc-planner", "technical-writer"]},
+    "direct_development": {"allows_execution": true, "roles": ["tester", "backend", "frontend", "code-reviewer", "backend-architect-reviewer", "frontend-architect-reviewer", "ruc-planner", "technical-writer"]},
     "bug_fix": {"allows_execution": true, "roles": ["product-manager", "architect", "tester", "backend", "frontend", "code-reviewer"]}
   }
 }

@@ -2,13 +2,11 @@
 
 角色合同位于 `/Users/yuanyi/Desktop/Claude Code/runtime/agents/tester.md`。必需使用 `/Users/yuanyi/.claude/skills/test-engineer/SKILL.md`；条件 Skill 由 Skill Contract 决定。
 
-## 测试设计（`full_delivery` 与 `continued_development`）
+## 测试设计（`full_delivery` 与 `direct_development`）
 
-`full_delivery`：PM 功能设计和 Architect 架构设计均完成后输出测试设计。
-
-`continued_development`：PM《当前状态评估》和 Architect《技术影响评估》完成后，Lead 与 RUC Planner 拆分工作**并行**派发《本迭代测试设计》。Context Card 必须同时给出上述两份当前迭代输入，以及项目基准中指定的测试策略、历史测试设计、自动化/回归资产说明的绝对路径；缺任一类即阻塞。Tester 不等待 RUC 列表，也不替 RUC Planner 拆分 RUC。
-
-两种情形均使用 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/测试设计（Test Design）.md` 输出测试设计。覆盖 FR/AC 或当前变更/风险、成功/失败/边界场景、数据、环境、自动化策略、放行条件和已知限制。完成后回执给 Lead 并待命。
+- `full_delivery`：PM《功能设计》和 Architect《架构设计》完成后，Lead 派发《本迭代测试设计》。
+- `direct_development`：Lead 与 RUC Planner 拆分工作**并行**派发《本迭代测试设计》。
+Tester 不等待 RUC 列表，也不替 RUC Planner 拆分 RUC。两种情形均使用 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/测试设计（Test Design）.md` 输出测试设计。覆盖 FR/AC 或当前变更/风险、成功/失败/边界场景、数据、环境、自动化策略、放行条件和已知限制。完成后回执给 Lead 并待命。
 
 ## 集成/修复验证（Step 7 或 `bug_fix`）
 

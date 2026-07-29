@@ -21,7 +21,7 @@ class GovernanceV4Tests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        governance.init(self.root, name="demo", mode="direct_development", goal="验证 V4")
+        governance.init(self.root, name="demo", mode="full_delivery", goal="验证 V4")
         governance.register_team(self.root, "team-demo", "session-lead")
         governance.prepare_blueprint(self.root)
 
@@ -140,13 +140,13 @@ class GovernanceV4Tests(unittest.TestCase):
         return governance.transition_ruc(self.root, ruc["id"], "done")
 
     def prepare_implementation_ruc(self) -> dict:
-        self.complete_design_ruc("scope-check", "product-manager", "pm-a")
-        self.complete_design_ruc("tech-review", "architect", "architect-a")
+        self.complete_design_ruc("iteration-product", "product-manager", "pm-a")
+        self.complete_design_ruc("iteration-architecture", "architect", "architect-a")
         ruc = governance.create_blueprint_ruc(self.root, "implementation", "实现", ["src/module"], role="backend")
         return governance.transition_ruc(self.root, ruc["id"], "approved")
 
     def test_only_four_v4_modes_are_allowed(self) -> None:
-        for mode in ("full_delivery", "direct_development", "continued_development", "bug_fix"):
+        for mode in ("full_delivery", "direct_development", "bug_fix"):
             with tempfile.TemporaryDirectory() as directory:
                 governance.init(Path(directory), name=mode, mode=mode, goal="模式验证")
         with tempfile.TemporaryDirectory() as directory:
@@ -812,7 +812,7 @@ class GovernanceV4Tests(unittest.TestCase):
         with governance.locked_state(self.root) as normalized:
             self.assertTrue(all(key in normalized for key in ("rurs", "defects", "messages", "user_confirmations")))
             self.assertTrue(normalized["project"]["iteration_enabled"])
-        for mode in ("full_delivery", "direct_development", "continued_development", "bug_fix"):
+        for mode in ("full_delivery", "direct_development", "bug_fix"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 governance.init(root, name="iteration", mode=mode, goal="迭代重启")
@@ -882,7 +882,7 @@ class GovernanceV4Tests(unittest.TestCase):
     def test_next_iteration_requires_delivery_and_prevents_project_closure(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            governance.init(root, name="continued", mode="continued_development", goal="继续迭代")
+            governance.init(root, name="direct-dev", mode="direct_development", goal="继续迭代")
             governance.register_team(root, "team-continued", "session-continued")
             governance.prepare_blueprint(root)
             with governance.locked_state(root) as state:
@@ -900,12 +900,12 @@ class GovernanceV4Tests(unittest.TestCase):
     def test_new_iteration_dispatch_excludes_previous_iteration_implementation_rucs(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            governance.init(root, name="dispatch-scope", mode="direct_development", goal="跨轮次批次隔离")
+            governance.init(root, name="dispatch-scope", mode="full_delivery", goal="跨轮次批次隔离")
             governance.register_team(root, "team-dispatch", "session-dispatch")
             governance.prepare_blueprint(root)
             with governance.locked_state(root) as state:
-                state["blueprint"]["rucs"]["scope-check"]["status"] = "done"
-                state["blueprint"]["rucs"]["tech-review"]["status"] = "done"
+                state["blueprint"]["rucs"]["iteration-product"]["status"] = "done"
+                state["blueprint"]["rucs"]["iteration-architecture"]["status"] = "done"
             old_rucs = [
                 governance.create_blueprint_ruc(root, "implementation", f"第一轮实现 {index}", [f"/project/old-{index}"], role="backend")
                 for index in range(5)
@@ -921,8 +921,8 @@ class GovernanceV4Tests(unittest.TestCase):
 
             governance.prepare_blueprint(root)
             with governance.locked_state(root) as state:
-                state["blueprint"]["rucs"]["scope-check"]["status"] = "done"
-                state["blueprint"]["rucs"]["tech-review"]["status"] = "done"
+                state["blueprint"]["rucs"]["iteration-product"]["status"] = "done"
+                state["blueprint"]["rucs"]["iteration-architecture"]["status"] = "done"
             new_ruc = governance.create_blueprint_ruc(root, "implementation", "第二轮实现", ["/project/new"], role="backend")
             self.assertEqual(new_ruc["iteration"], 1)
             governance.transition_ruc(root, new_ruc["id"], "approved")

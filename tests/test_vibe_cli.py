@@ -19,10 +19,10 @@ class VibeScenarioCliTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        governance.init(self.root, name="cli", mode="direct_development", goal="场景化命令")
+        governance.init(self.root, name="cli", mode="full_delivery", goal="场景化命令")
         governance.register_team(self.root, "team-cli", "session-cli")
         governance.prepare_blueprint(self.root)
-        self.ruc = governance.create_blueprint_ruc(self.root, "scope-check", "范围核查", ["outputs/product"])
+        self.ruc = governance.create_blueprint_ruc(self.root, "iteration-product", "产品设计", ["outputs/product"])
         governance.transition_ruc(self.root, self.ruc["id"], "approved")
         self.material = self.root / "inputs" / "brief.md"
         self.material.parent.mkdir(parents=True)
@@ -55,7 +55,7 @@ class VibeScenarioCliTests(unittest.TestCase):
         state = json.loads((self.root / ".vibe-coding/state.json").read_text(encoding="utf-8"))
         self.assertEqual(state["rucs"][self.ruc["id"]]["status"], "approved")
 
-    def test_next_iteration_gate_is_available_to_continued_development(self) -> None:
+    def test_next_iteration_gate_is_available_to_direct_development(self) -> None:
         with governance.locked_state(self.root) as state:
             for phase in state["blueprint"]["rucs"].values():
                 phase["status"] = "done"

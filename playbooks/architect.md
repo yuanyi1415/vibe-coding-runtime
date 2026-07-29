@@ -11,9 +11,7 @@
 
 ## 按模式交付
 
-- `full_delivery`：使用 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/迭代技术设计（Iteration Technical Design）.md`，补全本迭代技术设计与 FR/AC 关联。
-- `direct_development`：使用冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/技术方案核查.md`，给出可行性、缺漏、风险和允许进入实现的条件。
-- `continued_development`：使用冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/技术影响评估.md`，给出受影响模块、兼容性、迁移/回滚和验证范围。
+- `full_delivery`：使用冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/迭代技术架构设计.md`。只产出本次迭代的模块/数据/接口/集成变化、技术约束、可验证决策和风险。
 - `bug_fix`：仅 Lead 明确派发时使用冻结模板 `/Users/yuanyi/Desktop/Claude Code/runtime/assets/frozen/Templates/Iteration/迭代模板/技术影响补充.md` 形成技术影响补充；否则不抢占修复工作。
 
 ## 提交与待命

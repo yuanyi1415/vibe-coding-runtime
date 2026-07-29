@@ -36,18 +36,16 @@ Lead 在成员回复 `liveness_online` 后才能启动 RUC（`transition_ruc run
 ## 1. 根据模式派发 Step 1
 
 | 模式 | PM | Architect | Tester(设计) | Tester(执行) |
-|---|---|---|---|---|
+|------|----|-----------|-------------|-------------|
 | `full_delivery` | 功能设计 → 自动退出 | 架构设计 → 自动退出 | 测试设计 → 自动退出 | 等所有实现 RUC 进 test 后重建 |
-| `direct_development` | 范围核查 → 自动退出 | 技术方案核查 → 自动退出 | （无设计阶段） | 等所有实现 RUC 双审通过后 |
-| `continued_development` | 当前状态评估 → 自动退出 | 技术影响评估 → 自动退出 | 与 RUC Planner 并行 → 自动退出 | 等所有实现 RUC 进 test 后重建 |
+| `direct_development` | （无） | （无） | 与 RUC Planner 并行 → 自动退出 | 等所有实现 RUC 进 test 后重建 |
 | `bug_fix` | issue 影响分析 → 自动退出 | 仅在跨模块时实例化 → 自动退出 | （无设计阶段） | 修复后验证 |
 
 PM、Architect、Tester（设计阶段）在交付物对应的 RUC 进入 `done` 时由 Runtime 自动退役该角色，不主动调用 `retire-agent`。返工需要重建时，Lead 经用户确认后重建实例。
 
 ## 2. RUC 拆分与确认
 
-1. 将已完成的设计/核查产物的**绝对路径**和本次范围交给已登记 RUC Planner。`continued_development` 在此刻同时创建 Tester（测试设计阶段，产物交付后退出）：其 Context Card 必须包含《当前状态评估》《技术影响评估》以及项目基准中已登记的测试策略、历史测试设计、自动化/回归资产说明的绝对路径；缺任一类材料即阻塞。
-2. `continued_development` 的 RUC 拆分与《本迭代测试设计》并行进行；Tester 不等待 RUC 列表，RUC Planner 也不代写测试设计。两份产物均完成前不得实例化 implementation RUC。
+1. 将已完成的设计/核查产物的**绝对路径**和本次范围交给已登记 RUC Planner。`direct_development` 在此刻同时创建 Tester（测试设计阶段，产物交付后退出）。RUC Planner 拆分与 Tester 的《本迭代测试设计》并行进行；Tester 不等待 RUC 列表，RUC Planner 也不代写测试设计。两份产物均完成前不得实例化 implementation RUC。
 3. RUC Planner 输出 `ruc-list.md` 后，Lead 仅核验：当前迭代实现 RUC **不超过 4 个**；每项有唯一 Owner、可执行粒度、依赖、写入范围、验收标准；Owner 必须是当前 V4 可用角色，不能出现未配置的 `data`。超过 4 个时只接受下一迭代候选，不能以合并无关范围绕过。
 4. 不满足则将问题与 `ruc-list.md` 路径发回同一 RUC Planner；满足则依 Blueprint 实例化并将本批所有实现 RUC 置为 `approved`。
 5. 调用 Runtime 计算本批已批准实现 RUC 的版本，向用户展示每个 RUC 的 Owner、目标、写入范围和审查要求；用户确认该版本后才可进入实现下发。确认后若需新增实现 RUC，必须重新规划并重新确认。
@@ -133,27 +131,14 @@ Step 6  ─ Tech Writer: 交付            → 交付产出 → 🟢 TW 退出
 ### `direct_development`
 
 ```
-Step 1a ─ PM: 范围核查                 → 交付后 🟢 PM 退出
-Step 1b ─ Architect: 技术方案核查       → 交付后 🟢 Arch 退出
-Step 2  ─ RUC Planner: 拆分 → 审批 Plan → 最后 Plan 批准后 🟢 Planner 退出
-Step 3  ─ B/F: 实现 RUC                → 各自审查通过 → test → 🟢 B/F 退出
-Step 4  ─ Code + Arch Review           → 最后 RUC 审查通过 → 🟢 Reviewers 统一退出
-Step 5  ─ Tester: 集成测试              → 测试通过 → 🟢 Tester 退出
-Step 6  ─ Tech Writer                   → 交付产出 → 🟢 TW 退出
-```
-
-### `continued_development`
-
-```
-Step 1a ─ PM: 当前状态评估              → 交付后 🟢 PM 退出
-Step 1b ─ Architect: 技术影响评估        → 交付后 🟢 Arch 退出
-Step 2  ─ 并行:
+Step 1  ─ 并行:
             RUC Planner: 拆分 → 审批 Plan → 最后 Plan 批准后 🟢 Planner 退出
             Tester: 测试设计             → 交付后 🟢 Tester(设计) 退出
-Step 3  ─ B/F: 实现 RUC                → 各自审查通过 → test → 🟢 B/F 退出
-Step 4  ─ Code + Arch Review           → 最后 RUC 审查通过 → 🟢 Reviewers 统一退出
-Step 5  ─ Tester: 集成测试（重建）      → 测试通过 → 🟢 Tester(执行) 退出
-Step 6  ─ Tech Writer                   → 交付产出 → 🟢 TW 退出
+Step 2  ─ B/F: 实现 RUC                → 各自审查通过 → test → 🟢 B/F 退出
+         SubAgent: 同一时刻最多 2 个
+Step 3  ─ Code + Arch Review           → 最后 RUC 审查通过 → 🟢 Reviewers 统一退出
+Step 4  ─ Tester: 集成测试（重建）      → 测试通过 → 🟢 Tester(执行) 退出
+Step 5  ─ Tech Writer                   → 交付产出 → 🟢 TW 退出
 ```
 
 ### `bug_fix`

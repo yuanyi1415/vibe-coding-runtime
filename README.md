@@ -16,15 +16,14 @@ vibe-coding-runtime 不是开发框架，而是一套**治理协议 + 执行引�
 
 ## 关键设计
 
-### 1. 四阶段流水线
+### 1. 三阶段流水线
 
-四种运行模式适配不同研发场景：
+三种运行模式适配不同研发场景：
 
 | 模式 | 适用场景 | 阶段 |
-|---|---|---|
+|------|---------|------|
 | `full_delivery` | 从零开始的新功能 | PM 设计 → 架构设计 → 测试设计 → 实现 → 审查 → 测试 → 交付 |
-| `direct_development` | 需求明确，直接开发 | 范围核查 → 技术方案核查 → 实现 → 审查 → 测试 → 交付 |
-| `continued_development` | 已有项目继续迭代 | 状态评估 → 技术影响评估 → RUC 拆分 → 实现 → 审查 → 测试 → 交付 |
+| `direct_development` | 直接开发，跳过设计审查 | RUC 拆分 + 测试设计（并行）→ 实现 → 审查 → 测试 → 交付 |
 | `bug_fix` | 紧急修复 | 影响分析 → 修复 → 审查 → 验证 |
 
 ### 2. RUC（责任单元 Contract）
@@ -78,17 +77,17 @@ RUC 经历 `draft → approved → running → review → test → done` 的完�
 
 ## 角色分工
 
-| 角色 | 职责 | 产物 |
-|---|---|---|
-| **Lead** | 唯一调度者，模式确认、RUC 实例化、异常裁决 | 无（不写业务代码） |
-| **Product Manager** | 功能设计、范围核查、状态评估、影响分析 | 《功能设计》《范围核查》《状态评估》《影响分析》 |
-| **Architect** | 技术架构、方案核查、影响评估 | 《架构设计》《技术方案核查》《技术影响评估》 |
-| **RUC Planner** | RUC 拆分、Execution Plan 审批 | `ruc-list.md`、Plan Review |
-| **Backend / Frontend** | 实现 Owner，按 RUC 完成开发 | Execution Plan、RUR、代码 |
-| **Tester** | 测试设计、集成测试、缺陷跟踪 | 测试设计、测试报告 |
-| **Code Reviewer** | 代码审查（五轴） | 审查报告 |
-| **Architecture Reviewer** | 后端/前端架构审查 | 架构审查报告 |
-| **Technical Writer** | 交付总结 | 迭代总结、下一轮输入索引 |
+| 角色 | 职责 | 参与模式 | 产物 |
+|------|------|---------|------|
+| **Lead** | 唯一调度者，模式确认、RUC 实例化、异常裁决 | 全部 | 无（不写业务代码） |
+| **Product Manager** | 功能设计、影响分析 | `full_delivery`、`bug_fix` | 《功能设计》《影响分析》 |
+| **Architect** | 技术架构、技术影响补充 | `full_delivery`、`bug_fix`（可选） | 《架构设计》《技术影响补充》 |
+| **RUC Planner** | RUC 拆分、Execution Plan 审批 | `full_delivery`、`direct_development` | `ruc-list.md`、Plan Review |
+| **Backend / Frontend** | 实现 Owner，按 RUC 完成开发 | 全部 | Execution Plan、RUR、代码 |
+| **Tester** | 测试设计、集成测试、缺陷跟踪 | 全部 | 测试设计、测试报告 |
+| **Code Reviewer** | 代码审查（五轴） | `full_delivery`、`direct_development` | 审查报告 |
+| **Architecture Reviewer** | 后端/前端架构审查 | `full_delivery`、`direct_development` | 架构审查报告 |
+| **Technical Writer** | 交付总结 | `full_delivery`、`direct_development` | 迭代总结、下一轮输入索引 |
 
 ---
 

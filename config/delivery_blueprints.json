@@ -12,17 +12,8 @@
       {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
     ],
     "direct_development": [
-      {"key":"scope-check","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
-      {"key":"tech-review","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["scope-check"]},
-      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["tech-review"]},
-      {"key":"test","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["implementation"],"after_status":{"implementation":"test"}},
-      {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
-    ],
-    "continued_development": [
-      {"key":"status-check","role":"product-manager","cardinality":"one","ruc_kind":"design","reviews":[],"after":[]},
-      {"key":"tech-impact","role":"architect","cardinality":"one","ruc_kind":"design","reviews":[],"after":["status-check"]},
-      {"key":"iteration-test","role":"tester","cardinality":"one","ruc_kind":"test_design","reviews":[],"after":["tech-impact"]},
-      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["tech-impact","iteration-test"]},
+      {"key":"iteration-test","role":"tester","cardinality":"one","ruc_kind":"test_design","reviews":[],"after":[]},
+      {"key":"implementation","role_from":"owner","allowed_roles":["backend","frontend"],"cardinality":"many","ruc_kind":"implementation","reviews":["code","architecture"],"after":["iteration-test"]},
       {"key":"test","role":"tester","cardinality":"one","ruc_kind":"test_execution","reviews":[],"after":["implementation"],"after_status":{"implementation":"test"}},
       {"key":"delivery","role":"technical-writer","cardinality":"one","ruc_kind":"delivery","reviews":[],"after":["test"]}
     ],

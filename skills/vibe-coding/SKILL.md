@@ -20,13 +20,12 @@ Lead 的机械治理动作必须使用 `/Users/yuanyi/Desktop/Claude Code/runtim
 
 ## 启动硬门禁
 
-1. 向用户确认模式、范围、是否接续既有工作；模式只能是 `full_delivery`、`direct_development`、`continued_development`、`bug_fix`。
+1. 向用户确认模式、范围、是否接续既有工作；模式只能是 `full_delivery`、`direct_development`、`bug_fix`。
 2. 确认启动前基准包已存在，并登记本批次所需的 PRD、产品应用架构、技术架构、代码现状、验收标准或 Issue 的**绝对路径**。缺失即阻塞并向用户说明，不猜测或自行补写总体设计。
 3. 初始化或恢复 Runtime 后，必须先 `TeamCreate` 并确认 Hook 已把真实 `team_id` 与 `session_id` 登记到 Runtime；此前不得准备 Blueprint、创建成员或共享 Reviewer。Lead 只按 Blueprint 实例化 RUC，不手写角色、阶段或任务类型。
 4. RUC 的上游依赖必须先登记；Formal Agent 再在已批准 Execution Plan 中把依赖绑定到具体 Task。Runtime 事件驱动地处理上游 RUR/测试就绪/完成：未就绪 Task 暂停，其他 Task 继续；仅当整个 RUC 无可执行 Task 时标记 `dependency_blocked`。上游就绪后 Lead 必须用可验证关键消息唤醒**同一 RUC 的原 Owner**，禁止在当前 RUC 内新建替代成员；健康检查不是定时调度器。
 5. 一个迭代/批次最多 4 个实现 RUC；Runtime 拒绝第 5 个。超出范围必须由 RUC Planner 按价值、依赖和可交付闭环形成下一迭代候选，Lead 向用户报告，不得把无关工作塞进一个 RUC 绕过上限。
-6. 每个 RUC 绑定所属迭代；批次确认、数量上限、实现/测试门禁和状态卡只统计当前迭代，历史 RUC 仅保留审计，不得混入新一轮。
-7. `continued_development` 中，PM《当前状态评估》与 Architect《技术影响评估》完成后，Lead 必须并行派发：RUC Planner 拆分、Tester 产出《本迭代测试设计》。Tester Context Card 必须含这两份当前迭代材料及项目基准中用户登记的测试策略、历史测试设计、自动化/回归测试材料绝对路径；两份产物都登记结果证据后才可创建 implementation RUC。
+6. 当前迭代实现 RUC 不得超过 5 个；超出范围形成下一迭代候选，由 Lead 向用户报告，不得合并不同子系统或暗藏超大 Task。
 8. RUC Planner 批准本批全部实现 RUC 后，Lead 向用户展示 RUC、Owner、目标、写入范围、审查要求与 RUC 依赖；用户确认该批次后，Runtime 固化该 RUC 集合版本。未确认不得向 backend/frontend 下发。
 9. 每个 Formal RUC Owner、每个共享角色首次实例化前，Lead 必须向用户逐项展示角色、对应 RUC（共享角色除外）与角色配置版本并取得确认；该确认只允许绑定这一实例，不得以新成员替换旧成员。创建时使用唯一成员名，且创建提示仅可为 `bootstrap_only: true`、`wait_for_lead_assignment: true` 的待命指令；不得把正式任务塞进 `Agent` 创建提示。Team 身份只在 TeamCreate 时登记一次；之后成员以真实 `teammate_spawned`、唯一 `teammate_id`、匹配的 Runtime 预留与 Agent 类型回执绑定。每个独立 `session_id` 和可选 `team_name` 只用于审计与路由，绝不参与角色授权或绑定一致性判断。每个 RUC 在派工前必须完成：用户实例确认、唯一 Owner 预留、Skill Contract、最小 Context Card、真实 `teammate_spawned` 回执、实际 Agent 绑定、Skill ACK、Context ACK 与在线三次握手的任务接收回执。
 
@@ -43,7 +42,7 @@ Lead 的机械治理动作必须使用 `/Users/yuanyi/Desktop/Claude Code/runtim
 - Formal Agent 可在已批准 Plan 的局部 Task 内创建 Runtime 预留的临时 SubAgent；其他角色不可创建替代成员或 SubAgent。
 - 实现 RUC 的 Code Review 与匹配架构审查均通过后才可进入 `test`。
 - 仅当所有实现 RUC 都处于 `test`，Tester 才可启动测试执行 RUC。
-- Tester 必须提交项目内可读取的通过测试报告，测试 RUC 才可结束。缺陷始终返给原 Formal Agent。
+- Tester 必须提交项目内可读取的本迭代测试设计和通过的测试报告，测试 RUC 才可结束。缺陷始终返给原 Formal Agent。
 - 所有模式的每一轮交付均须用户明确确认；确认交付后，由用户决定进入下一迭代或将该轮作为最终交付关闭项目。项目模式只决定本轮 Blueprint 与角色参与深度，不决定是否允许迭代。
 
 ## 协作与上下文
